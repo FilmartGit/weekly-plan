@@ -28,6 +28,8 @@ npm ci
 npm run dev
 ```
 
+В Windows `npm run dev` при необходимости устанавливает исполняемый файл Electron. Для первой загрузки нужен интернет.
+
 `npm run build` проверяет типы и собирает приложение. Для локальной сборки установщика запустите `npm run dist:windows` в Windows или `npm run dist:linux` в Ubuntu. В Ubuntu для упаковки нужен `fakeroot`. Готовые файлы находятся в каталоге `release/`.
 
 ## Выпуск на GitHub
