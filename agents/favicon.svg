@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     width="512" height="512" viewBox="0 0 1254 1254"
+     role="img" aria-labelledby="icon-title">
+  <title id="icon-title">Weekly Plan</title>
+  <defs>
+    <linearGradient id="frame-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.33" stop-color="#ced8cc"/>
+      <stop offset="0.75" stop-color="#ccd7cb"/>
+      <stop offset="0.96" stop-color="#c2cfc3"/>
+      <stop offset="1" stop-color="#b5c4b7"/>
+    </linearGradient>
+    <linearGradient id="header-fill" gradientUnits="userSpaceOnUse"
+                    x1="323" y1="322" x2="548" y2="793">
+      <stop stop-color="#4b7561"/>
+      <stop offset="0.4" stop-color="#3e6653"/>
+      <stop offset="0.72" stop-color="#355a48"/>
+      <stop offset="1" stop-color="#315342"/>
+    </linearGradient>
+    <linearGradient id="paper-fill" x1="0" y1="0" x2="0.75" y2="1">
+      <stop stop-color="#f8f6f3"/>
+      <stop offset="1" stop-color="#f7f4f0"/>
+    </linearGradient>
+    <linearGradient id="day-fill" x1="0" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#d6ded4"/>
+      <stop offset="1" stop-color="#d2dbd0"/>
+    </linearGradient>
+    <linearGradient id="pink-fill" x1="0" y1="0" x2="0.9" y2="1">
+      <stop stop-color="#d298a2"/>
+      <stop offset="1" stop-color="#cd929c"/>
+    </linearGradient>
+    <linearGradient id="checked-fill" x1="0.12" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#537e6b"/>
+      <stop offset="0.5" stop-color="#426b57"/>
+      <stop offset="1" stop-color="#355b49"/>
+    </linearGradient>
+    <linearGradient id="binding-fill" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop stop-color="#456d5a"/>
+      <stop offset="1" stop-color="#325543"/>
+    </linearGradient>
+    <linearGradient id="binding-right-fill" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop stop-color="#406653"/>
+      <stop offset="1" stop-color="#315443"/>
+    </linearGradient>
+  </defs>
+
+  <g id="calendar-body" inkscape:label="Calendar body">
+    <path id="sage-frame" fill="url(#frame-fill)"
+          d="M390 315H860C936 315 999 377 999 459V848C999 923 942 981 868 981H382C308 981 251 923 251 848V459C251 377 314 315 390 315Z"/>
+    <path id="green-header" fill="url(#header-fill)"
+          d="M390 315H860C936 315 999 377 999 459V582C996 548 980 521 961 502H289C270 521 254 548 251 582V459C251 377 314 315 390 315Z"/>
+    <path id="paper" fill="url(#paper-fill)"
+          d="M371 460H880C933 460 975.5 500 975.5 543V835C975.5 901 930 953 866 953H386C322 953 276 901 276 835V543C276 500 318 460 371 460Z"/>
+  </g>
+
+  <g id="calendar-binding" inkscape:label="Calendar binding">
+    <g id="left-loop" inkscape:label="Left loop">
+      <rect x="422.5" y="229.5" width="112" height="191.5" rx="56" fill="#fdfdfd"/>
+      <rect x="441" y="241.5" width="75" height="158" rx="37.5" fill="url(#binding-fill)"/>
+    </g>
+    <g id="right-loop" inkscape:label="Right loop">
+      <rect x="716.5" y="229.5" width="112" height="191.5" rx="56" fill="#fdfdfd"/>
+      <rect x="735" y="241.5" width="75" height="158" rx="37.5" fill="url(#binding-right-fill)"/>
+    </g>
+  </g>
+
+  <g id="calendar-days" inkscape:label="Calendar days">
+    <g id="first-row" inkscape:label="First row">
+      <rect x="319.5" y="526.5" width="137.5" height="99.5" rx="21" fill="url(#day-fill)"/>
+      <rect x="479" y="526.5" width="136" height="99.5" rx="21" fill="url(#day-fill)"/>
+      <rect x="637" y="526.5" width="136" height="99.5" rx="21" fill="url(#day-fill)"/>
+      <rect x="795" y="526.5" width="139.5" height="98.5" rx="21" fill="url(#pink-fill)"/>
+    </g>
+    <g id="second-row" inkscape:label="Second row">
+      <rect x="318.5" y="653.5" width="139" height="106" rx="21" fill="url(#day-fill)"/>
+      <rect x="479" y="653" width="136" height="106.5" rx="21" fill="url(#day-fill)"/>
+      <g id="checked-day" inkscape:label="Checked day">
+        <rect x="634.5" y="648.5" width="141" height="116" rx="24" fill="url(#checked-fill)"/>
+        <path id="check-mark" d="M673.6 707.2 695.6 731.1 743.9 680.8"
+              fill="none" stroke="#fdfdfd" stroke-width="21.5"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <rect x="795" y="652.5" width="139" height="107" rx="21" fill="url(#day-fill)"/>
+    </g>
+    <g id="third-row" inkscape:label="Third row">
+      <rect x="318.5" y="790" width="294.5" height="91.5" rx="21" fill="url(#pink-fill)"/>
+      <rect x="634.5" y="788.5" width="138" height="93.5" rx="20" fill="url(#day-fill)"/>
+      <rect x="794" y="788.5" width="140.5" height="93.5" rx="20" fill="url(#day-fill)"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,70 @@
+name: Release
+
+'on':
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            script: dist:linux
+            file: weekly-plan-linux-amd64.deb
+          - runner: windows-2022
+            script: dist:windows
+            file: weekly-plan-windows-x64.exe
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Check release tag
+        run: node -e "const version = require('./package.json').version; if (!/^\d+\.\d+\.\d+$/.test(version) || process.env.GITHUB_REF_NAME !== 'v' + version) throw new Error('Release tag must match the stable package version v' + version)"
+      - name: Install Linux packaging tools
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y fakeroot
+      - run: npm ci
+      - name: Build installer
+        shell: bash
+        run: npm run ${{ matrix.script }} -- "--config.extraMetadata.homepage=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.file }}
+          path: release/${{ matrix.file }}
+          if-no-files-found: error
+          compression-level: 0
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          path: installers
+          merge-multiple: true
+      - name: Publish GitHub Release
+        working-directory: installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha256sum weekly-plan-linux-amd64.deb weekly-plan-windows-x64.exe > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Недельный план $GITHUB_REF_NAME" --generate-notes \
+            weekly-plan-linux-amd64.deb weekly-plan-windows-x64.exe SHA256SUMS.txt

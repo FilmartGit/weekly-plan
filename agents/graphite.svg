@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     width="512" height="512" viewBox="0 0 512 512"
+     role="img" aria-labelledby="title">
+  <title id="title">Weekly Plan</title>
+  <defs>
+    <linearGradient id="glass" gradientUnits="userSpaceOnUse" x1="117" y1="38" x2="316" y2="461">
+      <stop stop-color="#2f3134"/>
+      <stop offset="0.39" stop-color="#171a20"/>
+      <stop offset="0.68" stop-color="#0c0c0e"/>
+      <stop offset="1" stop-color="#17191d"/>
+    </linearGradient>
+    <radialGradient id="top-reflection" gradientUnits="userSpaceOnUse"
+                    cx="0" cy="0" r="1" gradientTransform="translate(104 48) rotate(37) scale(246 91)">
+      <stop stop-color="#e4e8eb" stop-opacity="0.44"/>
+      <stop offset="0.47" stop-color="#a0a8b1" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#a0a8b1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bottom-light" gradientUnits="userSpaceOnUse"
+                    cx="0" cy="0" r="1" gradientTransform="translate(336 480) scale(219 102)">
+      <stop stop-color="#e1e9f4" stop-opacity="0.9"/>
+      <stop offset="0.38" stop-color="#92a2b7" stop-opacity="0.39"/>
+      <stop offset="1" stop-color="#555f6d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bevel" gradientUnits="userSpaceOnUse" x1="97" y1="47" x2="367" y2="473">
+      <stop stop-color="#e8ebef"/>
+      <stop offset="0.19" stop-color="#878b90"/>
+      <stop offset="0.52" stop-color="#2c2e32"/>
+      <stop offset="0.78" stop-color="#4b4e54"/>
+      <stop offset="0.94" stop-color="#b7bfc8"/>
+      <stop offset="1" stop-color="#dfe3e7"/>
+    </linearGradient>
+    <linearGradient id="inner-bevel" gradientUnits="userSpaceOnUse" x1="101" y1="43" x2="345" y2="468">
+      <stop stop-color="#e2e6ea" stop-opacity="0.45"/>
+      <stop offset="0.3" stop-color="#969a9f" stop-opacity="0.14"/>
+      <stop offset="0.65" stop-color="#8e939b" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#d1d8df" stop-opacity="0.52"/>
+    </linearGradient>
+    <linearGradient id="calendar-glass" gradientUnits="userSpaceOnUse" x1="197" y1="151" x2="310" y2="376">
+      <stop stop-color="#4b4e52"/>
+      <stop offset="0.31" stop-color="#232528"/>
+      <stop offset="0.69" stop-color="#1a1b1d"/>
+      <stop offset="1" stop-color="#27292d"/>
+    </linearGradient>
+    <linearGradient id="calendar-edge" gradientUnits="userSpaceOnUse" x1="163" y1="148" x2="335" y2="379">
+      <stop stop-color="#d7dbdf"/>
+      <stop offset="0.33" stop-color="#93979d"/>
+      <stop offset="0.69" stop-color="#65696e"/>
+      <stop offset="1" stop-color="#bcc2c8"/>
+    </linearGradient>
+    <linearGradient id="binding-metal" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#eff1f4"/>
+      <stop offset="0.42" stop-color="#b9bcc0"/>
+      <stop offset="1" stop-color="#75797f"/>
+    </linearGradient>
+    <linearGradient id="completed" x1="0.15" y1="0" x2="0.78" y2="1">
+      <stop stop-color="#f3f7ff"/>
+      <stop offset="0.48" stop-color="#d2dce9"/>
+      <stop offset="1" stop-color="#a5b3c7"/>
+    </linearGradient>
+    <clipPath id="tile-clip">
+      <path d="M156 34H356C443 34 478 69 478 156V356C478 443 443 478 356 478H156C69 478 34 443 34 356V156C34 69 69 34 156 34Z"/>
+    </clipPath>
+  </defs>
+
+  <g id="glass-tile" inkscape:label="Glass tile">
+    <g clip-path="url(#tile-clip)">
+      <rect x="34" y="34" width="444" height="444" fill="url(#glass)"/>
+      <rect x="34" y="34" width="444" height="444" fill="url(#top-reflection)"/>
+      <rect x="34" y="34" width="444" height="444" fill="url(#bottom-light)"/>
+    </g>
+    <path d="M156 35.5H356C442 35.5 476.5 70 476.5 156V356C476.5 442 442 476.5 356 476.5H156C70 476.5 35.5 442 35.5 356V156C35.5 70 70 35.5 156 35.5Z"
+          fill="none" stroke="url(#bevel)" stroke-width="3"/>
+    <path d="M156 42H356C438 42 470 74 470 156V356C470 438 438 470 356 470H156C74 470 42 438 42 356V156C42 74 74 42 156 42Z"
+          fill="none" stroke="url(#inner-bevel)" stroke-width="2"/>
+  </g>
+
+  <g id="calendar" inkscape:label="Calendar">
+    <rect x="121" y="151" width="270" height="223" rx="42"
+          fill="url(#calendar-glass)" stroke="url(#calendar-edge)" stroke-width="10"/>
+    <path id="header-divider" d="M125 214H387" fill="none"
+          stroke="url(#calendar-edge)" stroke-width="8" opacity="0.8"/>
+    <g id="binding" inkscape:label="Binding" fill="url(#binding-metal)">
+      <rect x="177" y="114" width="21" height="69" rx="10.5"/>
+      <rect x="314" y="114" width="21" height="69" rx="10.5"/>
+    </g>
+    <path id="check-mark" inkscape:label="Check mark" d="M205 286L240 321L309 252"
+          fill="none" stroke="url(#completed)" stroke-width="22"
+          stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

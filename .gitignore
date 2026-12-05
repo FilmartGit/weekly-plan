@@ -1,0 +1,11 @@
+.local/
+.agents/
+.aws/
+.codex/
+node_modules/
+out/
+release/
+*.tsbuildinfo
+.env
+.env.*
+/weekly-plan.desktop
