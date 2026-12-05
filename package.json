@@ -2,7 +2,7 @@
   "name": "weekly-plan",
   "productName": "Недельный план",
   "desktopName": "weekly-plan.desktop",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Офлайн-планировщик задач",
   "author": "Weekly Plan",
   "license": "MIT",

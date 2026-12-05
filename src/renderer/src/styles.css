@@ -381,6 +381,35 @@ button:focus-visible,
   line-height: 1;
 }
 
+.quick-add-shortcut {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.quick-add-shortcut:hover:not(:disabled) {
+  color: var(--foreground);
+}
+
+.quick-add-shortcut:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.quick-add-shortcut kbd {
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--background);
+  font: inherit;
+}
+
 .planner-footer .settings-button {
   padding-inline: 7px;
   color: var(--muted-foreground);
@@ -1439,6 +1468,27 @@ button:focus-visible,
 .settings-dialog::backdrop,
 .task-dialog::backdrop {
   background: var(--dialog-backdrop);
+}
+
+.quick-add-dialog {
+  width: min(460px, calc(100% - 24px));
+}
+
+.quick-add-dialog::backdrop {
+  backdrop-filter: blur(4px);
+}
+
+.quick-add-dialog .settings-content {
+  gap: 10px;
+  font-size: 13px;
+}
+
+#quick-add-date {
+  color: var(--muted-foreground);
+}
+
+.quick-add-error {
+  color: var(--destructive);
 }
 
 .settings-header,

@@ -2,6 +2,7 @@ import { ChartColumn, Settings } from 'lucide-react'
 import { type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Confetti } from '@/components/confetti'
 import { GoalsPanel } from '@/components/goals-panel'
+import { QuickAddDialog, QuickAddForm } from '@/components/quick-add'
 import { StatisticsDialog } from '@/components/statistics-dialog'
 import { SettingsDialog } from '@/components/settings-dialog'
 import { TaskDialog } from '@/components/task-dialog'
@@ -17,42 +18,11 @@ import {
 } from '@/lib/calendar'
 import type { Appearance, AppearanceChange } from '../../shared/appearance'
 import type { Goal, SelectableGoalColor } from '../../shared/goals'
-import { taskTitleLimit, type NewTask, type Task } from '../../shared/tasks'
+import type { NewTask, Task } from '../../shared/tasks'
 
 const firstCalendarYear = 1990
 const lastCalendarYear = 3300
 const monthsOfYear = Array.from({ length: 12 }, (_, month) => month)
-
-function QuickAdd({ date, ready, saving, onCreate }: {
-  date: string
-  ready: boolean
-  saving: boolean
-  onCreate: (input: NewTask) => Promise<boolean>
-}) {
-  const [title, setTitle] = useState('')
-
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (title.trim() && await onCreate({ title, date })) setTitle('')
-  }
-
-  return (
-    <div className="week-quick-add">
-      <form className="quick-add" onSubmit={(event) => void submit(event)}>
-        <Input
-          aria-label="Новая задача"
-          placeholder="Новая задача…"
-          value={title}
-          maxLength={taskTitleLimit}
-          readOnly={saving}
-          disabled={!ready}
-          onChange={(event) => setTitle(event.target.value)}
-        />
-        <Button type="submit" size="icon-sm" aria-label="Добавить задачу" disabled={saving || !ready || !title.trim()}>+</Button>
-      </form>
-    </div>
-  )
-}
 
 export function App({ initialAppearance }: { initialAppearance: Appearance }) {
   const [appearance, setAppearance] = useState(initialAppearance)
@@ -76,6 +46,7 @@ export function App({ initialAppearance }: { initialAppearance: Appearance }) {
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
   const writing = useRef(false)
+  const [showQuickAdd, setShowQuickAdd] = useState(false)
   const [showStatistics, setShowStatistics] = useState(false)
   const statisticsTrigger = useRef<HTMLButtonElement>(null)
   const settings = useRef<HTMLDialogElement>(null)
@@ -125,6 +96,29 @@ export function App({ initialAppearance }: { initialAppearance: Appearance }) {
       if (request === appearanceRequest.current) setAppearanceError('Не удалось сохранить оформление.')
     }
   }
+
+  const openQuickAdd = useCallback(() => {
+    if (loadState !== 'ready' || writing.current || showQuickAdd || document.querySelector('dialog[open]')) return false
+    setError('')
+    setShowQuickAdd(true)
+    return true
+  }, [loadState, showQuickAdd])
+
+  useEffect(() => {
+    function handleQuickAdd(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.repeat || event.isComposing ||
+        !event.ctrlKey || event.altKey || event.metaKey) return
+
+      const quickAdd = !event.shiftKey && (event.code === 'Space' || event.key === ' ')
+      const alternate = event.shiftKey && (event.code === 'KeyN' || event.key.toLowerCase() === 'n')
+      if (!quickAdd && !alternate) return
+
+      if (openQuickAdd()) event.preventDefault()
+    }
+
+    window.addEventListener('keydown', handleQuickAdd)
+    return () => window.removeEventListener('keydown', handleQuickAdd)
+  }, [openQuickAdd])
 
   useEffect(() => {
     const refreshToday = () => setTodayKey(dateKey(new Date()))
@@ -290,7 +284,7 @@ export function App({ initialAppearance }: { initialAppearance: Appearance }) {
 
   return (
     <>
-      {error && <p className="save-error" role="alert">{error}</p>}
+      {error && !showQuickAdd && <p className="save-error" role="alert">{error}</p>}
       <p className="sr-only" aria-live="polite">{announcement}</p>
       <main className="planner" aria-label="Недельный план">
         <section className="panel week-panel" aria-labelledby="week-heading">
@@ -369,7 +363,13 @@ export function App({ initialAppearance }: { initialAppearance: Appearance }) {
             })}
           </div>
 
-          <QuickAdd date={selectedKey} ready={loadState === 'ready'} saving={saving} onCreate={createTask} />
+          <div className="week-quick-add">
+            <QuickAddForm date={selectedKey} ready={loadState === 'ready'} saving={saving} onCreate={createTask} />
+            <button type="button" className="quick-add-shortcut" aria-haspopup="dialog"
+              aria-keyshortcuts="Control+Space Control+Shift+N" disabled={loadState !== 'ready'} onClick={openQuickAdd}>
+              Быстрый ввод <kbd>Ctrl+Space</kbd>
+            </button>
+          </div>
         </section>
 
         <section className="panel month-panel" aria-labelledby="month-heading">
@@ -507,6 +507,12 @@ export function App({ initialAppearance }: { initialAppearance: Appearance }) {
           <ChartColumn strokeWidth={1.5} aria-hidden="true" /> Статистика
         </Button>
       </footer>
+
+      {showQuickAdd && <QuickAddDialog date={selectedKey} saving={saving} onCreate={createTask} error={error}
+        onClose={() => {
+          setError('')
+          setShowQuickAdd(false)
+        }} />}
 
       {!task && confetti}
       {task && <TaskDialog key={task.id} task={task} goals={goals} goalTitle={taskGoal?.title ?? null}

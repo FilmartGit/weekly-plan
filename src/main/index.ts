@@ -190,6 +190,7 @@ function createWindow(): void {
       sandbox: true,
     },
   })
+  if (process.platform !== 'darwin') window.setMenuBarVisibility(false)
   plannerWindow = window
   window.once('closed', () => {
     plannerWindow = null
